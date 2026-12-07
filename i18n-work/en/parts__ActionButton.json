@@ -1,0 +1,6 @@
+[
+ "<button",
+ "class=\"glass_card interactive_glass grid w-full grid-cols-12 text-left\"",
+ "on:click",
+ "type=\"button\""
+]

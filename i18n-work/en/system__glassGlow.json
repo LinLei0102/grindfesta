@@ -1,0 +1,9 @@
+[
+ "(pointer: fine)",
+ "(prefers-reduced-transparency: reduce), (prefers-contrast: more)",
+ ".glass_menu, .glass_modal, .bottom_bar_surface",
+ ".glass_surface, .glass_menu, .glass_card, .glass_control",
+ ":scope > .glass_reflection",
+ "childList",
+ "grindfesta:glass-reflections"
+]

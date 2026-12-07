@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, pick, fmt } from "../i18n";
   import ScrollFade from "../components/ScrollFade.svelte";
   import { getLocationAccentByKey } from "../gameData/locationAccents";
   import {
@@ -94,12 +95,23 @@
   function formatRetracingSummary() {
     if (retracingEstimate.actionCount === 0) {
       return retracingEstimate.configName
-        ? `${retracingEstimate.configName} has no steps`
-        : "automation is not set up";
+        ? fmt(
+            pick("{0} has no steps", "{0} 还没有步骤"),
+            t(retracingEstimate.configName ?? ""),
+          )
+        : t("automation is not set up");
     }
 
-    const stepLabel = retracingEstimate.actionCount === 1 ? "step" : "steps";
-    return `${retracingEstimate.configName} — ${retracingEstimate.actionCount} ${stepLabel}, estimated ~${retracingEstimate.estimatedSeconds.toFixed(2)}s`;
+    return fmt(
+      pick(
+        "{0} — {1} {2}, estimated ~{3}s",
+        "{0} —— {1} {2}，预计约 {3} 秒",
+      ),
+      t(retracingEstimate.configName ?? ""),
+      retracingEstimate.actionCount,
+      retracingEstimate.actionCount === 1 ? pick("step", "步") : pick("steps", "步"),
+      retracingEstimate.estimatedSeconds.toFixed(2),
+    );
   }
 </script>
 
@@ -120,7 +132,7 @@
                 on:click={() =>
                   $endRun && ($endRun.mainViewRoute = "retracing")}
               >
-                <span>Retracing</span>
+                <span>{t("Retracing")}</span>
                 <span class="muted_text text-xs">
                   {formatRetracingSummary()}
                 </span>
@@ -135,7 +147,7 @@
               data-testid="start-next-loop"
               on:click={beginNextLoopTransition}
             >
-              Start a new run
+              {t("Start a new run")}
             </button>
           </div>
         </div>
@@ -148,8 +160,10 @@
         >
           <div class="glass_surface flex h-full min-h-0 flex-col p-2">
             <h2 class="section_header">
-              <span>Milestones</span>
-              <span class="section_header_meta">{reachedMilestoneIds.length} reached</span>
+              <span>{t("Milestones")}</span>
+              <span class="section_header_meta"
+            >{fmt(pick("{0} reached", "已达成 {0}"), reachedMilestoneIds.length)}</span
+          >
             </h2>
 
             <ScrollFade
@@ -168,7 +182,7 @@
                       class="milestone_title min-w-0 text-sm font-semibold"
                       class:milestone_title_important={isImportant(milestone)}
                     >
-                      {milestone.title}
+                      {t(milestone.title)}
                     </div>
                     <MilestoneTime
                       time={reachedAt ?? null}
@@ -178,7 +192,7 @@
                     />
                   </div>
                   <div class="subtle_text mt-1 truncate text-xs">
-                    {LOCATIONS[milestone.location]}
+                    {t(LOCATIONS[milestone.location])}
                   </div>
                 </article>
               {/each}
@@ -186,7 +200,7 @@
 
             <div class="glass_divider_top mt-2 pt-2">
               <div class="subtle_text mb-1 px-1 text-xs">
-                Undiscovered
+                {t("Undiscovered")}
               </div>
               {#each eraProgress as era (era.key)}
                 <div
@@ -194,8 +208,10 @@
                   style={`--ui_accent: ${getLocationAccentByKey(era.key)}`}
                   data-testid={`undiscovered-${era.key}`}
                 >
-                  <span class="era_progress_name truncate">{era.name}</span>
-                  <span class="subtle_text">{era.undiscovered} left</span>
+                  <span class="era_progress_name truncate">{t(era.name)}</span>
+                  <span class="subtle_text"
+                    >{fmt(pick("{0} left", "还剩 {0}"), era.undiscovered)}</span
+                  >
                 </div>
               {/each}
             </div>

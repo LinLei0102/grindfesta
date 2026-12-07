@@ -17,6 +17,7 @@
     setGlassReflectionsEnabled,
   } from "../system/glassGlow";
   import GenericIcon from "./GenericIcon.svelte";
+  import { t, setLanguage, currentLanguage } from "../i18n";
 
   type SettingsAction = "export" | "import";
   type DeveloperRoute = "game" | "iconGen";
@@ -31,7 +32,7 @@
   const simulationTimeScales: SimulationTimeScale[] = [1, 10, 100];
   const itemOptions = Object.entries(items).map(([id, item]) => ({
     id: id as ItemKey,
-    name: String(item.name),
+    name: t(String(item.name)),
   }));
   let open = false;
   let itemQuery = "";
@@ -141,12 +142,12 @@
         id="dev-item-suggestions"
         class="item_suggestions glass_menu"
         role="listbox"
-        aria-label="Existing items"
+        aria-label={t("Existing items")}
         transition:fly={{ x: 6, duration: 120 }}
         on:click|stopPropagation
       >
         <div class="item_suggestions_header">
-          <span>Items</span>
+          <span>{t("Items")}</span>
           <span>{filteredItemOptions.length}</span>
         </div>
         <div class="item_suggestions_list">
@@ -166,7 +167,7 @@
               <span class="item_suggestion_id">{id}</span>
             </button>
           {:else}
-            <div class="item_suggestions_empty">No matching items</div>
+            <div class="item_suggestions_empty">{t("No matching items")}</div>
           {/each}
         </div>
       </div>
@@ -178,17 +179,44 @@
       transition:fly={{ y: 6, duration: 120 }}
     >
       <button type="button" role="menuitem" on:click={() => select("export")}>
-        Export save
+        {t("Export save")}
       </button>
       <button type="button" role="menuitem" on:click={() => select("import")}>
-        Import save
+        {t("Import save")}
       </button>
       <div class="dev_setting">
-        <span class="dev_setting_label">Glass reflections</span>
+        <span class="dev_setting_label">{t("Language")}</span>
+        <div
+          class="time_scale_options"
+          role="group"
+          aria-label={t("Language")}
+        >
+          <button
+            type="button"
+            class="time_scale_option"
+            role="menuitemradio"
+            aria-checked={currentLanguage() === "zh"}
+            on:click|stopPropagation={() => setLanguage("zh")}
+          >
+            中文
+          </button>
+          <button
+            type="button"
+            class="time_scale_option"
+            role="menuitemradio"
+            aria-checked={currentLanguage() === "en"}
+            on:click|stopPropagation={() => setLanguage("en")}
+          >
+            EN
+          </button>
+        </div>
+      </div>
+      <div class="dev_setting">
+        <span class="dev_setting_label">{t("Glass reflections")}</span>
         <div
           class="time_scale_options reflection_options"
           role="group"
-          aria-label="Glass reflections"
+          aria-label={t("Glass reflections")}
         >
           <button
             type="button"
@@ -197,7 +225,7 @@
             aria-checked={$glassReflectionsEnabled}
             on:click|stopPropagation={() => setGlassReflectionsEnabled(true)}
           >
-            ON
+            {t("ON")}
           </button>
           <button
             type="button"
@@ -206,17 +234,17 @@
             aria-checked={!$glassReflectionsEnabled}
             on:click|stopPropagation={() => setGlassReflectionsEnabled(false)}
           >
-            OFF
+            {t("OFF")}
           </button>
         </div>
       </div>
       {#if isLocalhost}
         <div class="dev_setting">
-          <span class="dev_setting_label">Time scale</span>
+          <span class="dev_setting_label">{t("Time scale")}</span>
           <div
             class="time_scale_options"
             role="group"
-            aria-label="Simulation time scale"
+            aria-label={t("Simulation time scale")}
           >
             {#each simulationTimeScales as scale}
               <button
@@ -233,7 +261,7 @@
         </div>
         <div class="dev_setting">
           <label class="dev_setting_label" for="dev-item-picker">
-            Add item
+            {t("Add item")}
           </label>
           <form
             class="add_item_controls"
@@ -243,7 +271,7 @@
             <input
               id="dev-item-picker"
               type="text"
-              placeholder="Item"
+              placeholder={t("Item")}
               autocomplete="off"
               role="combobox"
               aria-autocomplete="list"
@@ -261,8 +289,8 @@
             <button
               type="submit"
               class="add_item_button"
-              aria-label="Add selected item to current run"
-              title="Add item"
+              aria-label={t("Add selected item to current run")}
+              title={t("Add item")}
               disabled={!itemCanBeAdded}
             >
               <GenericIcon icon="plus" size={13} />
@@ -270,14 +298,14 @@
           </form>
         </div>
         <button type="button" role="menuitem" on:click={sudoku}>
-          Sudoku
+          {t("Sudoku")}
         </button>
         <button
           type="button"
           role="menuitem"
           on:click={() => navigate(iconGenOpen ? "game" : "iconGen")}
         >
-          {iconGenOpen ? "To game" : "Icon gen"}
+          {iconGenOpen ? t("To game") : t("Icon gen")}
         </button>
       {/if}
     </div>

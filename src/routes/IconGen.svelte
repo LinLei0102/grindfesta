@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../i18n";
   import ActionButton from "../parts/ActionButton.svelte";
   import { getLocationAccentByKey } from "../gameData/locationAccents";
   import { actions } from "../statics";
@@ -168,7 +169,7 @@
     return {
       key: `${id}-${index}`,
       icon: action.skill,
-      title: typeof action.title === "string" ? action.title : "Unknown action",
+      title: typeof action.title === "string" ? action.title : t("Unknown action"),
       flavourText,
       accent,
       progress: (index * 23 + 11) % 96,
@@ -208,8 +209,8 @@
     data-active="true"
     style="--ui_accent: var(--ui_progress_time_compression)"
   >
-    <span class="icon_gen_name">Grindfesta</span>
-    <span class="icon_gen_note">(temporary name)</span>
+    <span class="icon_gen_name">{t("Grindfesta")}</span>
+    <span class="icon_gen_note">{t("(temporary name)")}</span>
   </button>
 </section>
 

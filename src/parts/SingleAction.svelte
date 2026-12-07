@@ -17,6 +17,7 @@
     getSubLocationDisplayName,
     resolveActionText,
   } from "../utils";
+  import { t, skillLabel } from "../i18n";
   import GenericIcon from "./GenericIcon.svelte";
   import ProgressBar from "./ProgressBar.svelte";
 
@@ -65,7 +66,7 @@
     ? displayTitle
     : isKnown
       ? displayTitle
-      : "Unknown action";
+      : t("Unknown action");
 
   $: actionIcon = running
     ? "pause"
@@ -93,21 +94,23 @@
         : null;
       traits.push({
         icon: "arrow-right-from-bracket",
-        label: destination ? `Moves to ${destination}` : "Changes location",
+        label: destination
+          ? `${t("Moves to")} ${destination}`
+          : t("Changes location"),
       });
     }
 
     if (action.repeatable && movementDestination === null) {
       traits.push({
         icon: "repeat",
-        label: "Repeatable until it becomes unavailable",
+        label: t("Repeatable until it becomes unavailable"),
       });
     }
 
     if (!action.repeatable && action.crossGeneration) {
       traits.push({
         icon: "book-bookmark",
-        label: "Completion persists across runs",
+        label: t("Completion persists across runs"),
       });
     }
 
@@ -205,8 +208,8 @@
         class="glass_icon_button queue_action_button justify-self-center"
         aria-pressed={queuedCount > 0}
         title={action.repeatable
-          ? "Queue to maximum · right-click or Shift-click for one repetition"
-          : "Queue action"}
+          ? t("Queue to maximum · right-click or Shift-click for one repetition")
+          : t("Queue action")}
         disabled={!canStart}
         data-active={queuedCount > 0}
         on:mouseenter={hideActionDetails}
@@ -232,7 +235,7 @@
       <div class="action_duration flex items-center whitespace-nowrap text-xs">
         <span class="muted_text">{remainingDuration.toFixed(2)}s</span>
       </div>
-      <div class="action_traits" aria-label="Action traits">
+      <div class="action_traits" aria-label={t("Action traits")}>
         {#each actionTraits as trait}
           <span
             class="action_trait_icon"
@@ -302,19 +305,19 @@
   >
     <div class="action_popup_header">
       <span>{popupTitle}</span>
-      <span class="muted_text capitalize">{action.skill}</span>
+      <span class="muted_text capitalize">{skillLabel(action.skill)}</span>
     </div>
     <div class="action_modifier_breakdown text-xs">
       <div class="action_modifier_row muted_text">
-        <span>Current run</span>
+        <span>{t("Current run")}</span>
         <span>x{runSkillModifier.toFixed(2)}</span>
       </div>
       <div class="action_modifier_row muted_text">
-        <span>Time compression</span>
+        <span>{t("Time compression")}</span>
         <span>x{compressedSkillModifier.toFixed(2)}</span>
       </div>
       <div class="action_modifier_row action_modifier_total">
-        <span>Total modifier</span>
+        <span>{t("Total modifier")}</span>
         <span>
           x{runSkillModifier.toFixed(2)} × x{compressedSkillModifier.toFixed(
             2,
@@ -323,16 +326,16 @@
       </div>
     </div>
     <div class="muted_text text-xs action_duration_formula">
-      {action.weight.toFixed(2)}s base ÷ x{skillModifier.toFixed(
+      {action.weight.toFixed(2)}s {t("base")} ÷ x{skillModifier.toFixed(
         2,
       )} = {duration.toFixed(2)}s
     </div>
     <div class="muted_text text-xs">
-      {progress.toFixed(2)} / {action.weight.toFixed(2)} progress
+      {progress.toFixed(2)} / {action.weight.toFixed(2)} {t("progress")}
     </div>
     {#if queuedCount > 0}
       <div class="muted_text text-xs">
-        Queued {queuedCount} {queuedCount === 1 ? "time" : "times"}
+        {t("Queued")} {queuedCount} {t("times")}
       </div>
     {/if}
     {#if actionTraits.length > 0}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../i18n";
   import { formatTime } from "../utils";
 
   export let time: number | null;
@@ -20,14 +21,14 @@
   }
 
   function describeDifference(value: number) {
-    if (value === 0) return "Same time as the previous run";
-    return `${formatTime(Math.abs(value))} ${value < 0 ? "faster" : "slower"} than the previous run`;
+    if (value === 0) return t("Same time as the previous run");
+    return `${formatTime(Math.abs(value))} ${value < 0 ? t("faster than the previous run") : t("slower than the previous run")}`;
   }
 </script>
 
 <div class="shrink-0 text-right">
   <div class="subtle_text text-xs">
-    {time === null ? "known" : formatTime(time)}
+    {time === null ? t("known") : formatTime(time)}
   </div>
   {#if visibleDifference !== null}
     <div

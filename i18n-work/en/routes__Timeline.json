@@ -1,0 +1,17 @@
+[
+ "1 - (worldEntries.length - index - 1) * 0.18,",
+ "<MilestoneTime",
+ "<ScrollFade",
+ "<article",
+ "<aside",
+ "<div",
+ "<h2",
+ "World",
+ "class=\"glass_card mb-2 px-3 py-3\"",
+ "class=\"milestone_title pr-24 font-semibold\"",
+ "class=\"timeline_split col-span-3 grid h-full min-h-0 gap-1 overflow-hidden\"",
+ "frameClass=\"h-full min-h-0\"",
+ "glass_scroll h-full min-h-0 overflow-y-auto pr-1",
+ "h-full min-h-0",
+ "scrollerClass=\"glass_scroll h-full min-h-0 overflow-y-auto pr-1\""
+]

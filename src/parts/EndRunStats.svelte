@@ -7,6 +7,7 @@
   } from "../state";
   import type { Skill } from "../types";
   import { getModifier, skills } from "../utils";
+  import { skillLabel } from "../i18n";
   import GenericIcon from "./GenericIcon.svelte";
 
   function showInitStat(t: Skill): number {
@@ -41,7 +42,7 @@
     >
       <div class="flex items-center gap-2">
         <GenericIcon icon={skill} />
-        <span class="text-sm capitalize">{skill}</span>
+        <span class="text-sm capitalize">{skillLabel(skill)}</span>
       </div>
       <div class="mt-1 flex items-baseline gap-2 pl-6">
         <span class="subtle_text text-xs">x{formatModifier(initValue)}</span>

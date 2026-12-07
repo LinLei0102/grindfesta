@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, pick, fmt } from "../i18n";
   import { onMount, tick } from "svelte";
   import { get } from "svelte/store";
   import Button from "../components/Button.svelte";
@@ -87,8 +88,8 @@
     if (leapItemId) {
       const anchor = (items[leapItemId] as Item | undefined)?.anchor;
       return anchor
-        ? `Leap to ${getAnchorDestinationDisplayName(fake, anchor.location, anchor.sublocation)}`
-        : "Unavailable leap";
+        ? `${t("Leap to")} ${getAnchorDestinationDisplayName(fake, anchor.location, anchor.sublocation)}`
+        : t("Unavailable leap");
     }
     return resolveActionText(actions[id].title, fake);
   }
@@ -101,7 +102,7 @@
       );
       if (!anchorItem || isCurrentEraAnchor(fake, anchorItem)) {
         retraceWarning =
-          "Retrace stopped: planned leap is no longer available.";
+          t("Retrace stopped: planned leap is no longer available.");
         return false;
       }
 
@@ -113,7 +114,9 @@
       if (canSkipUnavailableRetraceAction(fake, id)) {
         return true;
       }
-      retraceWarning = "Retrace stopped: planned action is no longer available.";
+      retraceWarning = t(
+        "Retrace stopped: planned action is no longer available.",
+      );
       return false;
     }
 
@@ -129,8 +132,8 @@
     if (!result.completed) {
       retraceWarning =
         fake.data.run.currentEnergy <= 0
-          ? "Retrace stopped: energy would run out here."
-          : "Retrace stopped: simulation took too long.";
+          ? t("Retrace stopped: energy would run out here.")
+          : t("Retrace stopped: simulation took too long.");
       return false;
     }
 
@@ -387,7 +390,10 @@
   <div
     class="glass_surface grid grid-cols-12 gap-x-3 gap-y-2 px-4 py-3"
   >
-    <div class="retrace_config_row col-span-12" aria-label="Retracing plans">
+    <div
+      class="retrace_config_row col-span-12"
+      aria-label={t("Retracing plans")}
+    >
       {#each $gameState.data.global.retraceConfigs as config (config.id)}
         <div
           class="retrace_config_button"
@@ -405,7 +411,7 @@
               type="button"
               class="retrace_config_delete"
               data-testid="delete-retrace-config"
-              aria-label={`Delete ${config.name}`}
+              aria-label={fmt(pick("Delete {0}", "删除 {0}"), t(config.name))}
               on:click={(event) => {
                 event.stopPropagation();
                 deleteRetraceConfig(config.id);
@@ -419,22 +425,22 @@
               bind:this={retraceNameInput}
               bind:value={retraceName}
               maxlength="48"
-              aria-label="Plan name"
+              aria-label={t("Plan name")}
               on:click={(event) => event.stopPropagation()}
               on:keydown={(event) =>
                 handleRetraceNameKeydown(event, config)}
             />
           {:else}
-            <span class="retrace_config_name" title={config.name}>
-              {config.name}
+            <span class="retrace_config_name" title={t(config.name)}>
+              {t(config.name)}
             </span>
           {/if}
           <button
             type="button"
             class="retrace_config_edit"
             aria-label={editingConfigId === config.id
-              ? `Save ${config.name} name`
-              : `Edit ${config.name} name`}
+              ? fmt(pick("Save {0} name", "保存「{0}」名称"), t(config.name))
+              : fmt(pick("Edit {0} name", "重命名「{0}」"), t(config.name))}
             disabled={editingConfigId === config.id && !retraceName.trim()}
             on:click={(event) => {
               event.stopPropagation();
@@ -455,22 +461,22 @@
         type="button"
         class="retrace_config_add"
         data-testid="new-retrace-config"
-        aria-label="Add retracing plan"
+        aria-label={t("Add retracing plan")}
         on:click={startNewRetraceConfig}
       >
         <GenericIcon icon="plus" />
       </button>
     </div>
     <div class="muted_text col-span-6 text-xs sm:col-span-2">
-      Planned time
+      {t("Planned time")}
       <div class="primary_text">{formatTime(fake.data.run.timeSpent)}</div>
     </div>
     <div class="muted_text col-span-6 text-xs sm:col-span-2">
-      Steps
+      {t("Steps")}
       <div class="primary_text">{retraceRecording.length}</div>
     </div>
     <div class="muted_text col-span-12 text-xs sm:col-span-8">
-      Simulated energy
+      {t("Simulated energy")}
       <div class="flex items-center gap-2">
         <div class="flex-1">
           <ProgressBar percent={fakeEnergyPercent} tone="simulated_energy" />
@@ -502,7 +508,7 @@
       frameClass="col-span-3 min-h-0"
       scrollerClass="glass_scroll h-full overflow-y-auto px-3"
     >
-      <div class="glass_kicker pb-2">Leap</div>
+      <div class="glass_kicker pb-2">{t("Leap")}</div>
       <div class="grid gap-2">
         {#each availableRetraceLeaps as anchorItem (anchorItem.itemId)}
           <Button
@@ -513,7 +519,7 @@
             on:click={() =>
               handleRetraceAll(createRetraceLeapId(anchorItem.itemId))}
           >
-            Leap to {getAnchorDestinationDisplayName(
+            {t("Leap to")} {getAnchorDestinationDisplayName(
               fake,
               anchorItem.anchor.location,
               anchorItem.anchor.sublocation,
@@ -522,7 +528,7 @@
         {/each}
         {#if availableRetraceLeaps.length === 0}
           <div class="subtle_text text-xs">
-            No available destinations
+            {t("No available destinations")}
           </div>
         {/if}
       </div>
@@ -534,15 +540,16 @@
       testId="save-retracing"
       on:click={saveRetracing}
       disabled={!selectedConfigId || !retraceName.trim()}
-      className="col-span-5">Save plan</Button
+      className="col-span-5">{t("Save plan")}</Button
     >
     <Button
       on:click={clearRetracing}
-      className="col-span-3">Clear</Button
+      className="col-span-3">{t("Clear")}</Button
     >
     <Button
       className="col-span-4"
-      on:click={() => $endRun && ($endRun.mainViewRoute = "endRun")}>Back</Button
+      on:click={() => $endRun && ($endRun.mainViewRoute = "endRun")}
+    >{t("Back")}</Button
     >
   </div>
 </div>

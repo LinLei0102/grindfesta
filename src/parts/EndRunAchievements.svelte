@@ -1,6 +1,7 @@
 <script lang="ts">
   import ScrollFade from "../components/ScrollFade.svelte";
   import { achievementEntries } from "../gameData/achievements";
+  import { t } from "../i18n";
   import { endRun, gameState } from "../state";
 
   $: unlocked = new Set($gameState.data.global.unlocked_achievements);
@@ -12,7 +13,7 @@
   data-testid="end-run-achievements"
 >
   <h2 class="section_header">
-    <span>Achievements</span>
+    <span>{t("Achievements")}</span>
     <span class="section_header_meta">
       {unlocked.size} / {achievementEntries.length}
     </span>
@@ -36,14 +37,14 @@
         >
           <div class="flex items-baseline justify-between gap-2">
             <h3 class="achievement_title min-w-0 font-semibold">
-              {achievement.title}
+              {t(achievement.title)}
             </h3>
             <span class="achievement_status glass_kicker shrink-0">
-              {isNew ? "New" : earned ? "Earned" : "Locked"}
+              {isNew ? t("New") : earned ? t("Earned") : t("Locked")}
             </span>
           </div>
           <p class="muted_text mt-2 text-xs">
-            {achievement.description}
+            {t(achievement.description)}
           </p>
         </article>
       {/each}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../i18n";
   import ScrollFade from "../components/ScrollFade.svelte";
   import { getLocationAccentByKey } from "../gameData/locationAccents";
   import { milestones, type Milestone } from "../gameData/milestones";
@@ -28,7 +29,7 @@
 >
   <section class="glass_surface flex min-h-0 flex-col overflow-hidden p-2">
     <h2 class="section_header">
-      <span>World</span>
+      <span>{t("World")}</span>
     </h2>
     {#if worldEntries.length > 0}
       <div class="relative min-h-0 flex-1 overflow-hidden text-xs">
@@ -40,7 +41,7 @@
                 1 - (worldEntries.length - index - 1) * 0.18,
               )}
             >
-              {text}
+              {t(text)}
             </div>
           {/each}
         </div>
@@ -70,9 +71,9 @@
               class="milestone_title pr-24 font-semibold"
               class:milestone_title_important={isImportant(milestone)}
             >
-              {milestone.title}
+              {t(milestone.title)}
             </h2>
-            <p class="muted_text mt-2 text-sm">{milestone.text}</p>
+            <p class="muted_text mt-2 text-sm">{t(milestone.text)}</p>
           </div>
         </article>
       {/each}

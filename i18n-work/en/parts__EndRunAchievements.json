@@ -1,0 +1,15 @@
+[
+ "<ScrollFade",
+ "<article",
+ "<section",
+ "Achievements",
+ "Earned",
+ "Locked",
+ "New",
+ "class=\"achievement_card glass_card min-w-0 px-3 py-3\"",
+ "class=\"glass_surface flex h-full min-h-0 flex-col overflow-hidden p-2\"",
+ "data-testid=\"end-run-achievements\"",
+ "frameClass=\"min-h-0 flex-1\"",
+ "glass_scroll h-full min-h-0 overflow-y-auto pr-1",
+ "scrollerClass=\"glass_scroll h-full min-h-0 overflow-y-auto pr-1\""
+]

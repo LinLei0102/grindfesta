@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Action, GameState } from "../types";
   import { resolveActionText } from "../utils";
+  import { t, skillLabel } from "../i18n";
   import GenericIcon from "./GenericIcon.svelte";
 
   export let action: Action;
@@ -20,7 +21,7 @@
               resolveActionText(
                 action.revealConditionExplained?.[index],
                 state,
-              ) || "Requirements not met",
+              ) || t("Requirements not met"),
             ],
       )
     : [];
@@ -44,18 +45,18 @@
       <div class="muted_text truncate text-xs">{title}</div>
       {#if locked}
         <div class="action_unavailable text-xs">
-          {unavailableReasons.join(" · ") || "Requirements not met"}
+          {unavailableReasons.join(" · ") || t("Requirements not met")}
         </div>
       {/if}
       <div class="action_estimate subtle_text">
-        <span class="action_skill" role="img" aria-label={`${action.skill} skill`}>
+        <span class="action_skill" role="img" aria-label={skillLabel(action.skill)}>
           <GenericIcon icon={action.skill} size={10} />
         </span>
-        <span aria-label={`Estimated duration ${(estimate.durationMs / 1000).toFixed(2)} seconds`}>
+        <span aria-label={`${t("Estimated duration")} ${(estimate.durationMs / 1000).toFixed(2)}s`}>
           <GenericIcon icon="clock" size={10} />
           {(estimate.durationMs / 1000).toFixed(2)}s
         </span>
-        <span aria-label={`Estimated energy drain ${estimate.energyDrain.toFixed(2)}`}>
+        <span aria-label={`${t("Estimated energy drain")} ${estimate.energyDrain.toFixed(2)}`}>
           <GenericIcon icon="bolt" size={10} />
           −{estimate.energyDrain.toFixed(2)}
         </span>
@@ -65,8 +66,8 @@
       <button
         type="button"
         class="glass_icon_button retracing_mode_button"
-        title="Add one repetition"
-        aria-label={`Add one ${title}`}
+        title={t("Add one repetition")}
+        aria-label={`${t("Add one repetition")} ${title}`}
         disabled={locked}
         on:click={onSelect}
       >
@@ -75,8 +76,8 @@
       <button
         type="button"
         class="glass_icon_button retracing_mode_button"
-        title="Repeat to maximum"
-        aria-label={`Repeat ${title} to maximum`}
+        title={t("Repeat to maximum")}
+        aria-label={`${t("Repeat to maximum")} ${title}`}
         disabled={locked}
         on:click={onSelectMax}
       >
@@ -94,18 +95,18 @@
     <div class="muted_text truncate text-xs">{title}</div>
     {#if locked}
       <div class="action_unavailable text-xs">
-        {unavailableReasons.join(" · ") || "Requirements not met"}
+        {unavailableReasons.join(" · ") || t("Requirements not met")}
       </div>
     {/if}
     <div class="action_estimate subtle_text">
-      <span class="action_skill" role="img" aria-label={`${action.skill} skill`}>
+      <span class="action_skill" role="img" aria-label={skillLabel(action.skill)}>
         <GenericIcon icon={action.skill} size={10} />
       </span>
-      <span aria-label={`Estimated duration ${(estimate.durationMs / 1000).toFixed(2)} seconds`}>
+      <span aria-label={`${t("Estimated duration")} ${(estimate.durationMs / 1000).toFixed(2)}s`}>
         <GenericIcon icon="clock" size={10} />
         {(estimate.durationMs / 1000).toFixed(2)}s
       </span>
-      <span aria-label={`Estimated energy drain ${estimate.energyDrain.toFixed(2)}`}>
+      <span aria-label={`${t("Estimated energy drain")} ${estimate.energyDrain.toFixed(2)}`}>
         <GenericIcon icon="bolt" size={10} />
         −{estimate.energyDrain.toFixed(2)}
       </span>

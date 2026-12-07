@@ -1,0 +1,12 @@
+[
+ "(prefers-reduced-motion: reduce)",
+ "<div",
+ "Run",
+ "Time compression",
+ "class=\"glass_card skill_card grid grid-cols-8 w-full relative\"",
+ "class=\"glass_menu absolute left-0 top-full z-40 mt-1 w-full min-w-full text-left p-3 pointer-events-none\"",
+ "class=\"hover_veil fixed inset-0 z-10 pointer-events-none\"",
+ "class=\"relative w-full\"",
+ "compression",
+ "skill"
+]

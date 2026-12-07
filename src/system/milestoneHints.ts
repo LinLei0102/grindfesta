@@ -1,3 +1,4 @@
+import { t, isChinese } from "../i18n";
 import type { Milestone } from "../gameData/milestones";
 
 const ARTICLE_WORDS = new Set(["a", "an", "the"]);
@@ -28,6 +29,7 @@ export function createMilestoneHint(
   milestone: Milestone,
   random: () => number = Math.random,
 ): MilestoneHint {
+  if (isChinese()) return createChineseHint(milestone, random);
   const words = getWords(milestone.text);
   const leadingWords = words.slice(0, LEADING_WORD_COUNT);
   const seen = new Set<string>();
@@ -56,6 +58,36 @@ export function createMilestoneHint(
     id: milestone.id,
     location: milestone.location,
     text: `${leadingWords.join(" ")}...${fragments ? ` ${fragments}` : ""}`,
+  };
+}
+
+const CHINESE_LEADING_CHARS = 10;
+const CHINESE_FRAGMENT_CHARS = 2;
+const CHINESE_FRAGMENT_COUNT = 3;
+
+function createChineseHint(
+  milestone: Milestone,
+  random: () => number,
+): MilestoneHint {
+  const text = t(milestone.text).replace(/[\s，。、；：！？“”‘’…—·]/g, "");
+  const leading = text.slice(0, CHINESE_LEADING_CHARS);
+  const pool: string[] = [];
+  for (
+    let index = CHINESE_LEADING_CHARS;
+    index + CHINESE_FRAGMENT_CHARS <= text.length;
+    index++
+  ) {
+    pool.push(text.slice(index, index + CHINESE_FRAGMENT_CHARS));
+  }
+  const fragments = shuffled(pool, random)
+    .slice(0, CHINESE_FRAGMENT_COUNT)
+    .map((fragment) => `…${fragment}…`)
+    .join(" ");
+
+  return {
+    id: milestone.id,
+    location: milestone.location,
+    text: `${leading}…${fragments ? ` ${fragments}` : ""}`,
   };
 }
 

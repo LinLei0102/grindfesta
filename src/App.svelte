@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, pick, fmt } from "./i18n";
   import Router from "./Router.svelte";
   import Actions from "./routes/Actions.svelte";
   import {
@@ -121,6 +122,7 @@
   let settingsDialog: SettingsDialog = null;
   let exportSaveCode = "";
   let importSaveCode = "";
+  let importFileInput: HTMLInputElement | null = null;
   let importSaveError = "";
   let copyStatus = "";
   let exportTextArea: HTMLTextAreaElement;
@@ -245,7 +247,7 @@
   async function copyExportSave() {
     try {
       await navigator.clipboard.writeText(exportSaveCode);
-      copyStatus = "Copied!";
+      copyStatus = t("Copied!");
       return;
     } catch {
       exportTextArea.focus();
@@ -253,21 +255,60 @@
     }
 
     copyStatus = document.execCommand("copy")
-      ? "Copied!"
-      : "Select the code and copy it manually.";
+      ? t("Copied!")
+      : t("Select the code and copy it manually.");
+  }
+
+  function applySave(save: Record<string, unknown>) {
+    localStorage.setItem("save_0", JSON.stringify(save));
+    window.location.reload();
   }
 
   function importSave() {
     importSaveError = "";
 
     try {
-      const save = decodeSave(importSaveCode);
-      localStorage.setItem("save_0", JSON.stringify(save));
-      window.location.reload();
+      applySave(decodeSave(importSaveCode));
     } catch (error) {
       importSaveError =
-        error instanceof Error ? error.message : "The save could not be imported.";
+        error instanceof Error ? t(error.message) : t("The save could not be imported.");
     }
+  }
+
+  function downloadExportSave() {
+    const blob = new Blob([exportSaveCode], {
+      type: "text/plain;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const stamp = new Date()
+      .toISOString()
+      .slice(0, 19)
+      .replace(/[:T]/g, "-");
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `grindfesta-save-${stamp}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    copyStatus = t("Save file downloaded.");
+  }
+
+  async function importSaveFile(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    importSaveError = "";
+
+    if (file) {
+      try {
+        applySave(decodeSave(await file.text()));
+      } catch (error) {
+        importSaveError =
+          error instanceof Error ? t(error.message) : t("The save could not be imported.");
+      }
+    }
+
+    input.value = "";
   }
 
 </script>
@@ -300,9 +341,9 @@
       >
         <div class="settings_dialog_header">
           <h2 id="settings-dialog-title">
-            {settingsDialog === "export" ? "Export save" : "Import save"}
+            {settingsDialog === "export" ? t("Export save") : t("Import save")}
           </h2>
-          <Button className="px-4" on:click={closeSettingsDialog}>Close</Button>
+          <Button className="px-4" on:click={closeSettingsDialog}>{t("Close")}</Button>
         </div>
 
         {#if settingsDialog === "export"}
@@ -315,26 +356,40 @@
           ></textarea>
           <div class="settings_dialog_actions">
             <span class="muted_text" role="status">{copyStatus}</span>
-            <Button active on:click={copyExportSave}>Copy save</Button>
+            <Button active on:click={downloadExportSave}
+              >{t("Download save file")}</Button
+            >
+            <Button active on:click={copyExportSave}>{t("Copy save")}</Button>
           </div>
         {:else}
           <textarea
             class="settings_save_code glass_stat glass_scroll"
             bind:value={importSaveCode}
-            placeholder="Paste save code"
+            placeholder={t("Paste save code")}
             aria-invalid={importSaveError ? "true" : undefined}
             autofocus
           ></textarea>
+          <input
+            class="settings_file_input"
+            type="file"
+            accept=".txt,.json,.save,text/plain,application/json"
+            bind:this={importFileInput}
+            on:change={importSaveFile}
+            hidden
+          />
           <div class="settings_dialog_actions">
             <span class="settings_import_error" role="alert">
               {importSaveError}
             </span>
+            <Button active on:click={() => importFileInput?.click()}
+              >{t("Choose save file")}</Button
+            >
             <Button
               active
               disabled={!importSaveCode.trim()}
               on:click={importSave}
             >
-              Import save
+              {t("Import save")}
             </Button>
           </div>
         {/if}
@@ -350,15 +405,15 @@
     >
       <div class="glass_surface glass_modal">
         <div class="grid grid-cols-12 gap-2">
-          <div class="col-span-9 text-left text-lg font-semibold">Leap</div>
+          <div class="col-span-9 text-left text-lg font-semibold">{t("Leap")}</div>
           <Button
             className="col-span-3 py-1"
             on:click={() => (showLeapModal = false)}
           >
-            Close
+            {t("Close")}
           </Button>
           <div class="glass_stat muted_text col-span-12 text-left text-sm">
-            Energy consumption doubles:
+            {t("Energy consumption doubles:")}
             <span class="primary_text"
               >{formatDecayRate($gameState.data.run.energyDecayRate)}/s</span
             >
@@ -384,7 +439,7 @@
                 $gameState,
                 anchorItem.anchor.location,
                 anchorItem.anchor.sublocation,
-              )}{isCurrentEra ? " (current)" : ""}
+              )}{isCurrentEra ? " " + t("(current)") : ""}
             </Button>
           {/each}
         </div>
@@ -403,7 +458,10 @@
         <div class="run_status_bar glass_surface col-span-12">
           {#if $endRun}
             <div class="muted_text px-3 py-2 text-sm">
-              Energy ran out after {formatTime($endRun.timeSpent)}
+              {fmt(
+                pick("Energy ran out after {0}", "精力耗尽，共坚持了 {0}"),
+                formatTime($endRun.timeSpent),
+              )}
             </div>
           {:else}
             <div class="px-3 py-2">
@@ -418,9 +476,11 @@
                   )}</span
                 >
                 <span class="run_numeric muted_text text-sm"
-                  >(-{$gameState.data.run.energyDecayRate.toFixed(
-                    2,
-                  )}/s, {formatTime(energyRemainingMs)} remaining)</span
+                  >{fmt(
+                    pick("(-{0}/s, {1} remaining)", "（-{0}/s，剩余 {1}）"),
+                    $gameState.data.run.energyDecayRate.toFixed(2),
+                    formatTime(energyRemainingMs),
+                  )}</span
                 >
               </div>
             </div>
@@ -504,11 +564,11 @@
     <div class="col-span-12 px-2 mb-2">
       <div class="glass_surface bottom_bar_surface flex items-center gap-2 py-1 pl-3 pr-2">
         <div class="subtle_text build_tag min-w-0 flex-1 text-sm">
-          [EARLY ALPHA] built @ {__BUILD_TIME__} (<a
+          {t("[EARLY ALPHA] built @")} {__BUILD_TIME__} (<a
             class="underline"
             target="_blank"
             href="https://github.com/CountTo25/grindfesta/commits/main/"
-            >{__COMMIT_TITLE__}</a
+            >{t(__COMMIT_TITLE__)}</a
           >)
         </div>
         <SettingsMenu

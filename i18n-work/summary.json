@@ -1,0 +1,452 @@
+[
+ {
+  "file": "src/gameData/milestones.ts",
+  "out": "i18n-work/en/gameData__milestones.json",
+  "strings": 75,
+  "chars": 5442
+ },
+ {
+  "file": "src/gameData/knowledge.ts",
+  "out": "i18n-work/en/gameData__knowledge.json",
+  "strings": 104,
+  "chars": 3168
+ },
+ {
+  "file": "src/gameData/actions/na641marcos.ts",
+  "out": "i18n-work/en/gameData__actions__na641marcos.json",
+  "strings": 57,
+  "chars": 2267
+ },
+ {
+  "file": "src/gameData/sublocations.ts",
+  "out": "i18n-work/en/gameData__sublocations.json",
+  "strings": 58,
+  "chars": 2171
+ },
+ {
+  "file": "src/gameData/actions/na641south.ts",
+  "out": "i18n-work/en/gameData__actions__na641south.json",
+  "strings": 45,
+  "chars": 1742
+ },
+ {
+  "file": "src/gameData/items.ts",
+  "out": "i18n-work/en/gameData__items.json",
+  "strings": 67,
+  "chars": 1678
+ },
+ {
+  "file": "src/gameData/actions/na641backalley.ts",
+  "out": "i18n-work/en/gameData__actions__na641backalley.json",
+  "strings": 27,
+  "chars": 1630
+ },
+ {
+  "file": "src/gameData/actions/na641museum.ts",
+  "out": "i18n-work/en/gameData__actions__na641museum.json",
+  "strings": 31,
+  "chars": 1622
+ },
+ {
+  "file": "src/gameData/actions/na641rapid.ts",
+  "out": "i18n-work/en/gameData__actions__na641rapid.json",
+  "strings": 44,
+  "chars": 1609
+ },
+ {
+  "file": "src/gameData/actions/bbasin7281.ts",
+  "out": "i18n-work/en/gameData__actions__bbasin7281.json",
+  "strings": 54,
+  "chars": 1587
+ },
+ {
+  "file": "src/gameData/actions/na641southernMainStreet.ts",
+  "out": "i18n-work/en/gameData__actions__na641southernMainStreet.json",
+  "strings": 47,
+  "chars": 1512
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349MagicianLodges.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349MagicianLodges.json",
+  "strings": 41,
+  "chars": 1487
+ },
+ {
+  "file": "src/App.svelte",
+  "out": "i18n-work/en/App.json",
+  "strings": 64,
+  "chars": 1457
+ },
+ {
+  "file": "src/routes/Retracing.svelte",
+  "out": "i18n-work/en/routes__Retracing.json",
+  "strings": 57,
+  "chars": 1395
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349GodOfKnowledge.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349GodOfKnowledge.json",
+  "strings": 35,
+  "chars": 1346
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349DiviningChambers.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349DiviningChambers.json",
+  "strings": 44,
+  "chars": 1271
+ },
+ {
+  "file": "src/routes/Actions.svelte",
+  "out": "i18n-work/en/routes__Actions.json",
+  "strings": 42,
+  "chars": 1171
+ },
+ {
+  "file": "src/parts/SettingsMenu.svelte",
+  "out": "i18n-work/en/parts__SettingsMenu.json",
+  "strings": 60,
+  "chars": 1077
+ },
+ {
+  "file": "src/gameData/actions/na641masterLibrarian.ts",
+  "out": "i18n-work/en/gameData__actions__na641masterLibrarian.json",
+  "strings": 29,
+  "chars": 1061
+ },
+ {
+  "file": "src/routes/EndRun.svelte",
+  "out": "i18n-work/en/routes__EndRun.json",
+  "strings": 33,
+  "chars": 997
+ },
+ {
+  "file": "src/gameData/actions/na641departmentStore.ts",
+  "out": "i18n-work/en/gameData__actions__na641departmentStore.json",
+  "strings": 35,
+  "chars": 960
+ },
+ {
+  "file": "src/gameData/actions/na641professorNaoto.ts",
+  "out": "i18n-work/en/gameData__actions__na641professorNaoto.json",
+  "strings": 27,
+  "chars": 898
+ },
+ {
+  "file": "src/gameData/actions/na641junk.ts",
+  "out": "i18n-work/en/gameData__actions__na641junk.json",
+  "strings": 22,
+  "chars": 855
+ },
+ {
+  "file": "src/gameData/actions/na641cityHall.ts",
+  "out": "i18n-work/en/gameData__actions__na641cityHall.json",
+  "strings": 26,
+  "chars": 850
+ },
+ {
+  "file": "src/parts/SingleAction.svelte",
+  "out": "i18n-work/en/parts__SingleAction.json",
+  "strings": 29,
+  "chars": 842
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349OverlookTower.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349OverlookTower.json",
+  "strings": 24,
+  "chars": 736
+ },
+ {
+  "file": "src/gameData/actions/na641museumCurator.ts",
+  "out": "i18n-work/en/gameData__actions__na641museumCurator.json",
+  "strings": 22,
+  "chars": 703
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349Library.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349Library.json",
+  "strings": 18,
+  "chars": 650
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349MagicalCorps.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349MagicalCorps.json",
+  "strings": 19,
+  "chars": 622
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349ControlCenter.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349ControlCenter.json",
+  "strings": 14,
+  "chars": 528
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349ScholarsDistrict.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349ScholarsDistrict.json",
+  "strings": 20,
+  "chars": 517
+ },
+ {
+  "file": "src/gameData/actions/na641museumBackrooms.ts",
+  "out": "i18n-work/en/gameData__actions__na641museumBackrooms.json",
+  "strings": 16,
+  "chars": 499
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349MagicArchives.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349MagicArchives.json",
+  "strings": 15,
+  "chars": 491
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349MaintenanceSector.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349MaintenanceSector.json",
+  "strings": 12,
+  "chars": 461
+ },
+ {
+  "file": "src/parts/RetracingTimeline.svelte",
+  "out": "i18n-work/en/parts__RetracingTimeline.json",
+  "strings": 15,
+  "chars": 453
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349LibraryJobs.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349LibraryJobs.json",
+  "strings": 17,
+  "chars": 450
+ },
+ {
+  "file": "src/gameData/actions/eterniaSilent29624ScholarsDistrict.ts",
+  "out": "i18n-work/en/gameData__actions__eterniaSilent29624ScholarsDistrict.json",
+  "strings": 13,
+  "chars": 433
+ },
+ {
+  "file": "src/gameData/murmur.ts",
+  "out": "i18n-work/en/gameData__murmur.json",
+  "strings": 15,
+  "chars": 420
+ },
+ {
+  "file": "src/parts/LeapButton.svelte",
+  "out": "i18n-work/en/parts__LeapButton.json",
+  "strings": 30,
+  "chars": 419
+ },
+ {
+  "file": "src/routes/Timeline.svelte",
+  "out": "i18n-work/en/routes__Timeline.json",
+  "strings": 15,
+  "chars": 400
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349DomeGardens.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349DomeGardens.json",
+  "strings": 14,
+  "chars": 379
+ },
+ {
+  "file": "src/parts/EndRunAchievements.svelte",
+  "out": "i18n-work/en/parts__EndRunAchievements.json",
+  "strings": 13,
+  "chars": 350
+ },
+ {
+  "file": "src/parts/RetracingNode.svelte",
+  "out": "i18n-work/en/parts__RetracingNode.json",
+  "strings": 11,
+  "chars": 347
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349EwaisEverydayGoods.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349EwaisEverydayGoods.json",
+  "strings": 12,
+  "chars": 337
+ },
+ {
+  "file": "src/parts/EndRunMilestoneHints.svelte",
+  "out": "i18n-work/en/parts__EndRunMilestoneHints.json",
+  "strings": 10,
+  "chars": 326
+ },
+ {
+  "file": "src/parts/SkillBar.svelte",
+  "out": "i18n-work/en/parts__SkillBar.json",
+  "strings": 10,
+  "chars": 318
+ },
+ {
+  "file": "src/gameData/actions/bbasin7281PrimalVillage.ts",
+  "out": "i18n-work/en/gameData__actions__bbasin7281PrimalVillage.json",
+  "strings": 10,
+  "chars": 300
+ },
+ {
+  "file": "src/parts/RetracingActionPicker.svelte",
+  "out": "i18n-work/en/parts__RetracingActionPicker.json",
+  "strings": 11,
+  "chars": 296
+ },
+ {
+  "file": "src/routes/IconGen.svelte",
+  "out": "i18n-work/en/routes__IconGen.json",
+  "strings": 15,
+  "chars": 281
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349Bank.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349Bank.json",
+  "strings": 9,
+  "chars": 249
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349DefenseDistrict.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349DefenseDistrict.json",
+  "strings": 8,
+  "chars": 244
+ },
+ {
+  "file": "src/system/glassGlow.ts",
+  "out": "i18n-work/en/system__glassGlow.json",
+  "strings": 7,
+  "chars": 244
+ },
+ {
+  "file": "src/gameData/actions/eterniaSilent29624Vault.ts",
+  "out": "i18n-work/en/gameData__actions__eterniaSilent29624Vault.json",
+  "strings": 9,
+  "chars": 211
+ },
+ {
+  "file": "src/gameData/achievements.ts",
+  "out": "i18n-work/en/gameData__achievements.json",
+  "strings": 4,
+  "chars": 194
+ },
+ {
+  "file": "src/system/saveSharing.ts",
+  "out": "i18n-work/en/system__saveSharing.json",
+  "strings": 5,
+  "chars": 193
+ },
+ {
+  "file": "src/gameData/actions/pantheon31349ControlDistrict.ts",
+  "out": "i18n-work/en/gameData__actions__pantheon31349ControlDistrict.json",
+  "strings": 7,
+  "chars": 189
+ },
+ {
+  "file": "src/migrations/20260804_time_leap_milestone.ts",
+  "out": "i18n-work/en/migrations__20260804_time_leap_milestone.json",
+  "strings": 2,
+  "chars": 163
+ },
+ {
+  "file": "src/gameData/actions/eterniaSilent29624MaintenanceSector.ts",
+  "out": "i18n-work/en/gameData__actions__eterniaSilent29624MaintenanceSector.json",
+  "strings": 5,
+  "chars": 140
+ },
+ {
+  "file": "src/migrations/20260610_wsheath7281_to_bbasin7281.ts",
+  "out": "i18n-work/en/migrations__20260610_wsheath7281_to_bbasin7281.json",
+  "strings": 4,
+  "chars": 124
+ },
+ {
+  "file": "src/parts/ProgressBar.svelte",
+  "out": "i18n-work/en/parts__ProgressBar.json",
+  "strings": 6,
+  "chars": 107
+ },
+ {
+  "file": "src/parts/EndRunStats.svelte",
+  "out": "i18n-work/en/parts__EndRunStats.json",
+  "strings": 4,
+  "chars": 102
+ },
+ {
+  "file": "src/parts/ActionButton.svelte",
+  "out": "i18n-work/en/parts__ActionButton.json",
+  "strings": 4,
+  "chars": 99
+ },
+ {
+  "file": "src/parts/GenericIcon.svelte",
+  "out": "i18n-work/en/parts__GenericIcon.json",
+  "strings": 3,
+  "chars": 97
+ },
+ {
+  "file": "src/parts/MilestoneTime.svelte",
+  "out": "i18n-work/en/parts__MilestoneTime.json",
+  "strings": 3,
+  "chars": 66
+ },
+ {
+  "file": "src/utils.ts",
+  "out": "i18n-work/en/utils.json",
+  "strings": 5,
+  "chars": 57
+ },
+ {
+  "file": "src/migrations/20260610_143202_upper_layer_city_hall.ts",
+  "out": "i18n-work/en/migrations__20260610_143202_upper_layer_city_hall.json",
+  "strings": 2,
+  "chars": 55
+ },
+ {
+  "file": "src/migrations/20260804_pantheon_age_to_eternia.ts",
+  "out": "i18n-work/en/migrations__20260804_pantheon_age_to_eternia.json",
+  "strings": 2,
+  "chars": 54
+ },
+ {
+  "file": "src/types.ts",
+  "out": "i18n-work/en/types.json",
+  "strings": 4,
+  "chars": 38
+ },
+ {
+  "file": "src/components/Button.svelte",
+  "out": "i18n-work/en/components__Button.json",
+  "strings": 3,
+  "chars": 28
+ },
+ {
+  "file": "src/parts/CompactSkillLevels.svelte",
+  "out": "i18n-work/en/parts__CompactSkillLevels.json",
+  "strings": 1,
+  "chars": 25
+ },
+ {
+  "file": "src/system/achievements.ts",
+  "out": "i18n-work/en/system__achievements.json",
+  "strings": 2,
+  "chars": 16
+ },
+ {
+  "file": "src/system/leap.ts",
+  "out": "i18n-work/en/system__leap.json",
+  "strings": 1,
+  "chars": 13
+ },
+ {
+  "file": "src/migrations/20260807_named_retrace_configs.ts",
+  "out": "i18n-work/en/migrations__20260807_named_retrace_configs.json",
+  "strings": 1,
+  "chars": 12
+ },
+ {
+  "file": "src/actions.ts",
+  "out": "i18n-work/en/actions.json",
+  "strings": 1,
+  "chars": 7
+ },
+ {
+  "file": "src/state.ts",
+  "out": "i18n-work/en/state.json",
+  "strings": 1,
+  "chars": 6
+ }
+]

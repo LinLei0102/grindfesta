@@ -2,6 +2,7 @@
   import { getBakedSkillsForState } from "../state";
   import type { GameState } from "../types";
   import { skills } from "../utils";
+  import { t, skillLabel } from "../i18n";
   import GenericIcon from "./GenericIcon.svelte";
 
   export let state: GameState;
@@ -14,11 +15,14 @@
 
 {#if visibleSkills.length > 0}
   <div class="compact_skills_panel glass_surface">
-    <div class="compact_skills" aria-label="Simulated skill modifiers">
+    <div class="compact_skills" aria-label={t("Simulated skill modifiers")}>
       {#each visibleSkills as skill (skill)}
-        <div class="compact_skill glass_card" title={`${skill}: x${bakedSkills.modifiers.total[skill].toFixed(2)}`}>
+        <div
+          class="compact_skill glass_card"
+          title={`${skillLabel(skill)}: x${bakedSkills.modifiers.total[skill].toFixed(2)}`}
+        >
           <GenericIcon icon={skill} size={13} />
-          <span class="compact_skill_name">{skill}</span>
+          <span class="compact_skill_name">{skillLabel(skill)}</span>
           <span class="compact_skill_modifier">
             x{bakedSkills.modifiers.total[skill].toFixed(2)}
           </span>

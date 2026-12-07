@@ -5,6 +5,7 @@
   import type { GameState } from "../types";
   import { deepClone, getActionMovementDestination } from "../utils";
   import CompactSkillLevels from "./CompactSkillLevels.svelte";
+  import { t } from "../i18n";
   import RetracingNode from "./RetracingNode.svelte";
 
   export let state: GameState;
@@ -57,12 +58,12 @@
   {/if}
   {#if actionIds.length === 0}
     <div class="subtle_text py-2 text-sm">
-      No valid known actions from this simulated point
+      {t("No valid known actions from this simulated point")}
     </div>
   {:else}
     <div class="action_columns">
       <section class="action_column" aria-labelledby="usual-actions-heading">
-        <h2 id="usual-actions-heading" class="action_heading">Actions</h2>
+        <h2 id="usual-actions-heading" class="action_heading">{t("Actions")}</h2>
         <ScrollFade
           frameClass="min-h-0 flex-1"
           scrollerClass="glass_scroll h-full overflow-y-auto pr-1"
@@ -80,13 +81,13 @@
               />
             {/each}
             {#if usualActionIds.length === 0}
-              <div class="subtle_text text-xs">No actions</div>
+              <div class="subtle_text text-xs">{t("No actions")}</div>
             {/if}
           </div>
         </ScrollFade>
       </section>
       <section class="action_column movement_column" aria-labelledby="movement-actions-heading">
-        <h2 id="movement-actions-heading" class="action_heading">Movement</h2>
+        <h2 id="movement-actions-heading" class="action_heading">{t("Movement")}</h2>
         <ScrollFade
           frameClass="min-h-0 flex-1"
           scrollerClass="glass_scroll h-full overflow-y-auto px-1"
@@ -103,7 +104,7 @@
               />
             {/each}
             {#if movementActionIds.length === 0}
-              <div class="subtle_text text-xs">No movement actions</div>
+              <div class="subtle_text text-xs">{t("No movement actions")}</div>
             {/if}
           </div>
         </ScrollFade>

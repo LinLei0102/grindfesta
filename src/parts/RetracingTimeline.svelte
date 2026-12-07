@@ -2,6 +2,7 @@
   import ScrollFade from "../components/ScrollFade.svelte";
   import type { RetraceAction } from "../types";
   import type { AdjacentBundle } from "../utils";
+  import { t } from "../i18n";
   import GenericIcon from "./GenericIcon.svelte";
 
   export let records: AdjacentBundle<RetraceAction>[];
@@ -14,10 +15,10 @@
   frameClass="glass_divider_right col-span-4 min-h-0 sm:col-span-3"
   scrollerClass="glass_scroll h-full overflow-y-auto"
 >
-  <div class="glass_kicker px-3 pb-2">Timeline</div>
+  <div class="glass_kicker px-3 pb-2">{t("Timeline")}</div>
   <div class="px-2">
     {#if records.length === 0}
-      <div class="subtle_text px-1 py-2 text-xs">No retrace steps yet</div>
+      <div class="subtle_text px-1 py-2 text-xs">{t("No retrace steps yet")}</div>
     {/if}
     {#each records as record, idx (`${record.id}-${record.startIndex}`)}
       {@const title = getTitle(record.id)}
@@ -34,8 +35,8 @@
               <button
                 type="button"
                 class="glass_icon_button timeline_action_button timeline_remove_one"
-                title="Remove one action"
-                aria-label={`Remove one ${title}`}
+                title={t("Remove one action")}
+                aria-label={`${t("Remove one action")}·${title}`}
                 on:click={onRemoveOne}
               >
                 <span aria-hidden="true">−</span>
@@ -44,10 +45,12 @@
             <button
               type="button"
               class="glass_icon_button timeline_action_button"
-              title={record.count > 1 ? "Remove action bundle" : "Remove action"}
+              title={record.count > 1
+                ? t("Remove action bundle")
+                : t("Remove action")}
               aria-label={record.count > 1
-                ? `Remove all ${record.count} ${title} actions`
-                : `Remove ${title}`}
+                ? `${t("Remove action bundle")}·${title} × ${record.count}`
+                : `${t("Remove action")}·${title}`}
               on:click={() => onRemoveBundle(record.count)}
             >
               <GenericIcon icon="trash" />

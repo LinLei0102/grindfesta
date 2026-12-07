@@ -1,0 +1,17 @@
+[
+ "<ScrollFade",
+ "<button",
+ "No retrace steps yet",
+ "Remove action",
+ "Remove action bundle",
+ "Remove one action",
+ "Timeline",
+ "class=\"glass_icon_button timeline_action_button timeline_remove_one\"",
+ "class=\"glass_icon_button timeline_action_button\"",
+ "frameClass=\"glass_divider_right col-span-4 min-h-0 sm:col-span-3\"",
+ "glass_divider_right col-span-4 min-h-0 sm:col-span-3",
+ "glass_scroll h-full overflow-y-auto",
+ "scrollerClass=\"glass_scroll h-full overflow-y-auto\"",
+ "title=\"Remove one action\"",
+ "type=\"button\""
+]

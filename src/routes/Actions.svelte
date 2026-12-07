@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../i18n";
   import ScrollFade from "../components/ScrollFade.svelte";
   import {
     getItemCapacity,
@@ -35,11 +36,11 @@
   function getQueueCountLabel(queuedAction: QueuedActionBundle) {
     if (queuedAction.count > 1) {
       return queuedAction.mode === "max"
-        ? `${queuedAction.count}× MAX`
+        ? `${queuedAction.count}× ${t("MAX")}`
         : `${queuedAction.count}×`;
     }
 
-    return queuedAction.mode === "max" ? "MAX" : null;
+    return queuedAction.mode === "max" ? t("MAX") : null;
   }
 
   function getDisplayableActions(ids: string[]) {
@@ -97,7 +98,7 @@
                 id="other-actions-heading"
                 class="glass_menu action_section_header"
               >
-                Actions
+                {t("Actions")}
               </h2>
             {/if}
             {#each otherActions as { action, id } (id)}
@@ -123,7 +124,7 @@
                 id="movement-actions-heading"
                 class="glass_menu action_section_header"
               >
-                Movement
+                {t("Movement")}
               </h2>
             {/if}
             {#each movementActions as { action, id } (id)}
@@ -140,10 +141,10 @@
       <div class="col-span-3 h-full min-h-0 min-w-0">
         <div class="glass_surface flex h-full min-h-0 flex-col p-2">
           <h2 class="section_header">
-            <span>Queue</span>
+            <span>{t("Queue")}</span>
             <span class="section_header_meta queue_header_meta">
               {$liveActionQueue.length}
-              {$liveActionQueue.length === 1 ? "item" : "items"} · ~{$queuedActionEstimateSeconds.toFixed(
+              {$liveActionQueue.length === 1 ? t("item") : t("items")} · ~{$queuedActionEstimateSeconds.toFixed(
                 2,
               )}s
             </span>
@@ -158,8 +159,8 @@
                 type="button"
                 class="queue_card glass_card mb-1 grid w-full grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-left text-xs"
                 title={queuedAction.count > 1
-                  ? "Remove grouped actions from queue"
-                  : "Remove from queue"}
+                  ? t("Remove grouped actions from queue")
+                  : t("Remove from queue")}
                 on:click={() =>
                   removeRunActionFromQueue(
                     queuedAction.startIndex,
@@ -173,8 +174,8 @@
                   <div
                     class="muted_text text-xs"
                     title={queuedAction.mode === "max"
-                      ? "Repeat until the action can no longer run"
-                      : "Queued multiple times"}
+                      ? t("Repeat until the action can no longer run")
+                      : t("Queued multiple times")}
                   >
                     {countLabel}
                   </div>
@@ -187,7 +188,7 @@
       <div class="col-span-3 h-full min-h-0 min-w-0">
         <div class="glass_surface flex h-full min-h-0 flex-col p-2">
           <h2 class="section_header">
-            <span>Inventory</span>
+            <span>{t("Inventory")}</span>
           </h2>
           <ScrollFade
             frameClass="min-h-0 flex-1"
@@ -195,12 +196,12 @@
           >
             {#each allItems as [key, value] (key)}
               <div>
-                {items[key].name}
+                {t(items[key].name)}
                 {getItemCountLabel($gameState, key)}
               </div>
               <div class="grid grid-cols-4">
                 <div class="muted_text text-xs col-span-3">
-                  {items[key].description}
+                  {t(items[key].description)}
                 </div>
                 {#if items[key].consumable}
                   <div class="muted_text text-xs text-right col-span-1">

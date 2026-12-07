@@ -1,0 +1,72 @@
+# Grindfesta 汉化验收报告
+
+- 上游：https://github.com/countto25/grindfesta/  commit `91507bf5c941aecf21bffe6c660bd93fa53fcb26`（2026-08-15）
+- 路线：源码补丁 + 运行时精确词典（游戏无 i18n 系统，文案硬编码）
+- 默认语言：简体中文；设置面板内可切 `中文 / EN`
+
+## 一、覆盖数据
+
+| 项目 | 数值 |
+| --- | --- |
+| 词典条目（src/i18n/zh.ts） | 1241 |
+| 数据层待译串（i18n-work/en/*.json） | 1151（40 个文件） |
+| 数据层缺失键 | 0 |
+| 数据层未译 / 仅拉丁字母 | 2（均为代码 token：cooldownMs、eterniaSilent29624）/ 0 |
+| 组件层 t() 调用点 | 104 处去重字面量 |
+| 组件层 t() 字面量缺词典 | 0 |
+| 译文残留英文（专名除外） | 8 条，全部为专名 H'Sak / Shift 与 2 个 token |
+| 同原文多译法冲突 | 16 条，已全部在构建期用 OVERRIDES/TERM_FIXES 统一 |
+
+## 二、静态验证
+
+- `npx svelte-check --tsconfig ./tsconfig.json`：205 文件，**0 ERRORS**（唯一 WARNING 是上游既有的 tsconfig.node.json emit 提示）
+- `npx vite build`：通过，产出 dist/（base=/grindfesta/）
+- `node tools/validate.mjs`：40 文件 / 1151 键，缺失键 0、多余键 0
+- `node tools/audit.mjs`：代码中 103 个 t("…") 字面量全部能在词典命中
+- `node tools/quality.mjs`：译文残留英文仅专名类
+
+## 三、运行时验证（无头 Edge，扫描可见文本节点 + title/aria-label/placeholder）
+
+| 视图 | 注入存档 | 扫描节点 | 未译英文 |
+| --- | --- | --- | --- |
+| 主界面（新档） | 无 | 17 | 0 |
+| 设置面板 | 无 | 27 | 0 |
+| 主界面（进度档） | save-endgame | 144 | 0 |
+| 设置面板 | save-endgame | 154 | 0 |
+| 结算界面（能量耗尽） | save-endrun | 158 | 0 |
+| 回溯视图（结算内） | save-endrun | 158 | 0 |
+| 回溯路由（直达） | save-retracing | 58 | 0 |
+| 英文对照（同一进度档） | save-endgame | 144 / 154 | 109 / 117（英文原文，符合预期） |
+
+- 控制台错误：0
+- 中英切换回归 `tools/switch-test.mjs`：中文 → EN → 中文 往返成功，localStorage["grindfesta.language"] 依次为 en / zh，文本同步切换。
+
+## 四、人工抽查
+
+- 动作标题/说明、日志、物品名与描述、知识、里程碑、成就、低语、地区面包屑全部为中文；
+- 结算界面里程碑按纪元分组，纪元名、达成数、剩余数均为中文；
+- 回溯视图的方案名、跃迁目的地、时间/精力预估为中文；
+- 卡片布局未被中文撑破（截图 i18n-work/screenshot-zh.png）。
+
+## 五、反馈修复记录
+
+用户截图反馈：回溯页底部按钮仍显示 `Back`。已改为 `t("Back")`（返回），并做同族排查——扫描全部 `.svelte` 模板中未包裹的英文可见文本，仅此一处；其余可见文本均在 `t()` 内。
+
+## 五之二、存档文件导入导出（新增功能）
+
+原版只有剪贴板方式，现补充文件方式，入口仍在设置面板的存档弹窗内：
+
+| 功能 | 入口 | 实现 | 验证 |
+| --- | --- | --- | --- |
+| 导出文件 | 导出存档 → 下载存档文件 | Blob + a[download]，文件名带时间戳 | 下载得到 10392 字节 .txt，base64 解码后 global/run 结构完整（loop=6） |
+| 导入文件 | 导入存档 → 选择存档文件 | `<input type=file>` → `decodeSave` → 写 save_0 → reload | 上传导出文件后 localStorage.save_0 还原成功（loop=6、背包 33 项） |
+| 错误处理 | 同上 | 解码失败在弹窗内显示中文错误，不写存档 | 上传非存档文件显示「这不是有效的存档码。」 |
+
+复用上游 `encodeSave/decodeSave`，未新增存档格式；剪贴板路径保持原样。
+
+## 六、已知限制
+
+1. 语言切换整页重载，非热切换。
+2. 开发用图标生成页仅汉化少量标签。
+3. 上游新增动作/文案会回退英文，需重新跑 extract → 翻译 → build-i18n。
+4. 存档内的 id / flag / 位置字符串保持英文原值，保证跨版本兼容。

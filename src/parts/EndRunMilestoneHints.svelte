@@ -6,6 +6,7 @@
     pickMilestoneHints,
     type MilestoneHint,
   } from "../system/milestoneHints";
+  import { t } from "../i18n";
 
   export let candidates: readonly Milestone[] = [];
   export let discoveredCount = 0;
@@ -32,7 +33,7 @@
   data-testid="end-run-milestone-hints"
 >
   <h2 class="section_header">
-    <span>Milestone hints</span>
+    <span>{t("Milestone hints")}</span>
     <span class="section_header_meta" data-testid="milestone-progress">
       {discoveredCount} / {totalCount} · {progressPercentage}%
     </span>
@@ -49,7 +50,7 @@
           style={`--ui_accent: ${getLocationAccentByKey(hint.location)}`}
           data-testid={`milestone-hint-${hint.id}`}
         >
-          <p class="text-sm leading-relaxed">{hint.text}</p>
+          <p class="text-sm leading-relaxed">{t(hint.text)}</p>
         </article>
       {/each}
     </div>

@@ -3,6 +3,7 @@ import { knowledge } from "./gameData/knowledge";
 import type { MilestoneKey } from "./gameData/milestones";
 import { LOCATIONS } from "./gameData/sublocations";
 import { KNOWLEDGE, TAGS } from "./gameData/tags";
+import { t as tr, pick, fmt, skillLabel, isChinese } from "./i18n";
 import {
   sendBakeSignal,
   sendKnowledgesignal,
@@ -40,7 +41,7 @@ export function bundleAdjacentBy<T extends object, Key>(
 }
 
 export const resolveActionText = (text: ActionText | undefined, state: GameState) =>
-  typeof text === "function" ? text(state) : (text ?? "");
+  tr(typeof text === "function" ? text(state) : (text ?? ""));
 
 export function getActionMovementDestination(
   action: Action,
@@ -117,7 +118,9 @@ export const REVEAL = {
       revealCondition: [
         (state: GameState) => state.data.run.currentEnergy >= amount,
       ],
-      revealConditionExplained: [`Requires ${amount} energy`],
+      revealConditionExplained: [
+        fmt(pick("Requires {0} energy", "需要 {0} 点精力"), amount),
+      ],
     };
   },
   skillCheck: (t: Skill, modifier: number): RevealCondition => {
@@ -128,15 +131,26 @@ export const REVEAL = {
           return (state.data.run.bakery?.modifiers.total[t] ?? 0) >= modifier;
         },
       ],
-      revealConditionExplained: [`Requires x${modifier} on ${t}`],
+      revealConditionExplained: [
+        fmt(
+          pick("Requires x{0} on {1}", "需要{1}达到 x{0}"),
+          modifier,
+          skillLabel(t),
+        ),
+      ],
     };
   },
 
   hasKnowledge: (t: string): RevealCondition => {
     return {
       revealCondition: [(state) => state.data.global.knowledge.includes(t)],
-      //@ts-ignore
-      revealConditionExplained: [`Requires knowledge about ${knowledge[t]}`],
+      revealConditionExplained: [
+        fmt(
+          pick("Requires knowledge about {0}", "需要知识：{0}"),
+          //@ts-ignore
+          tr(knowledge[t] as string),
+        ),
+      ],
     };
   },
   runFlag: (key: string, explanation: string): RevealCondition => {
@@ -159,7 +173,12 @@ export const REVEAL = {
           );
         },
       ],
-      revealConditionExplained: [`Needs inventory space for ${items[id].name}`],
+      revealConditionExplained: [
+        fmt(
+          pick("Needs inventory space for {0}", "{0} 已经装满了"),
+          tr(items[id].name as string),
+        ),
+      ],
     };
   },
   item: (
@@ -175,7 +194,13 @@ export const REVEAL = {
           return (state.data.run.inventory[id]?.amount ?? 0) >= amount;
         },
       ],
-      revealConditionExplained: [`Requires ${amount} of ${items[id].name}`],
+      revealConditionExplained: [
+        fmt(
+          pick("Requires {0} of {1}", "需要 {1} × {0}"),
+          amount,
+          tr(items[id].name as string),
+        ),
+      ],
     };
   },
 
@@ -496,9 +521,9 @@ export const LOCATION_CHECKS: {
 } = {
   [NA641]: (d: GameState) => {
     //TODO research any way to get rust-like match
-    let text = null;
+    let text: string | null = null;
     if (d.data.global.knowledge.includes("new_arcadia_town_name")) {
-      text = "New Arcadia";
+      text = tr("New Arcadia");
     }
     if (d.data.global.knowledge.includes("new_arcadia_year")) {
       if (!text) {
@@ -508,13 +533,14 @@ export const LOCATION_CHECKS: {
       }
     }
     if (text) {
-      text += " — " + d.data.run.subLocation;
+      text +=
+        " — " + getSubLocationDisplayName(d, NA641, d.data.run.subLocation);
     }
     return { text, show: text != null };
   },
   [BBASIN7281]: (d: GameState) => {
     return {
-      text: d.data.run.subLocation,
+      text: getSubLocationDisplayName(d, BBASIN7281, d.data.run.subLocation),
       show: true,
     };
   },
@@ -530,7 +556,11 @@ export const LOCATION_CHECKS: {
   },
   [ETERNIA_SILENT29624]: (d: GameState) => {
     return {
-      text: d.data.run.subLocation,
+      text: getSubLocationDisplayName(
+        d,
+        ETERNIA_SILENT29624,
+        d.data.run.subLocation,
+      ),
       show: true,
     };
   },
@@ -541,15 +571,18 @@ export function getSubLocationDisplayName(
   location: Location,
   sublocation: SubLocation,
 ) {
+  const translated = tr(sublocation);
   if (
     location === ETERNIA31349 &&
     !state.data.global.knowledge.includes(
       KNOWLEDGE.PANTHEON31349.whereabouts,
     )
   ) {
-    return sublocation.replace(/^Eternia/, "???");
+    return isChinese()
+      ? translated.replace(/^永恒城/, "???")
+      : translated.replace(/^Eternia/, "???");
   }
-  return sublocation;
+  return translated;
 }
 
 export function getAnchorDestinationDisplayName(
@@ -567,7 +600,7 @@ export function getAnchorDestinationDisplayName(
     location === ETERNIA31349 &&
     !state.data.global.knowledge.includes(KNOWLEDGE.PANTHEON31349.whereabouts)
       ? "???"
-      : eraName;
+      : tr(eraName);
   const fullEraName = displayedEraName + location.slice(eraName.length);
 
   if (displayedSublocation.startsWith(`${fullEraName} —`)) {

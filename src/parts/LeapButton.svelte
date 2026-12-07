@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+  import { t } from "../i18n";
+
   export let accentColors: readonly string[];
   export let className = "";
 
@@ -87,7 +89,7 @@
       {/each}
     </g>
   </svg>
-  <span class="leap_label">Leap</span>
+  <span class="leap_label">{t("Leap")}</span>
 </button>
 
 <style>

@@ -5,6 +5,7 @@
   import type { Skill } from "../types";
   import GenericIcon from "./GenericIcon.svelte";
   import ProgressBar from "./ProgressBar.svelte";
+  import { t, skillLabel } from "../i18n";
 
   type LevelPulseTone = "run" | "time_compression";
 
@@ -99,7 +100,7 @@
       <div class="col-span-1 text-center">
         <GenericIcon icon={skill} />
       </div>
-      <div class="col-span-4 text-left capitalize">{skill}</div>
+      <div class="col-span-4 text-left capitalize">{skillLabel(skill)}</div>
       <div class="skill_modifier col-span-3 text-right">
         x{modifier}
       </div>
@@ -117,24 +118,23 @@
       in:fade={{ duration: 120 }}
       out:fade={{ duration: 20 }}
     >
-      <div>Run</div>
+      <div>{t("Run")}</div>
       <div class="muted_text text-xs">
-        x{$bakedSkills.modifiers.run[skill].toFixed(2)} modifier from current run
+        x{$bakedSkills.modifiers.run[skill].toFixed(2)} {t("modifier from current run")}
       </div>
       <div class="muted_text text-xs">
         {currentProgressRun.toFixed(2)} / {$bakedSkills.toLevel.run.next[
           skill
-        ].toFixed(2)} exp to next
+        ].toFixed(2)} {t("exp to next")}
       </div>
-      <div class="mt-2">Time compression</div>
+      <div class="mt-2">{t("Time compression")}</div>
       <div class="muted_text text-xs">
-        x{$bakedSkills.modifiers.global[skill].toFixed(2)} modifier from time
-        compression
+        x{$bakedSkills.modifiers.global[skill].toFixed(2)} {t("modifier from time compression")}
       </div>
       <div class="muted_text text-xs">
         {currentProgressGlobal.toFixed(2)} / {$bakedSkills.toLevel.global.next[
           skill
-        ].toFixed(2)} exp to next
+        ].toFixed(2)} {t("exp to next")}
       </div>
     </div>
   {/if}
