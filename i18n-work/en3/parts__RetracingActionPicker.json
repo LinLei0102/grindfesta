@@ -1,0 +1,16 @@
+[
+ "Actions",
+ "Movement",
+ "No actions",
+ "No movement actions",
+ "No valid known actions from this simulated point",
+ "action_column movement_column",
+ "action_picker glass_divider_right col-span-5 min-h-0 sm:col-span-6",
+ "action_warning border-b border-amber-300/30 text-sm text-amber-300",
+ "glass_scroll h-full overflow-y-auto pr-1",
+ "glass_scroll h-full overflow-y-auto px-1",
+ "grid gap-2",
+ "min-h-0 flex-1",
+ "subtle_text py-2 text-sm",
+ "subtle_text text-xs"
+]

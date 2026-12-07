@@ -39,12 +39,33 @@ export function setLanguage(next: Language): void {
   if (typeof location !== "undefined") location.reload();
 }
 
+const DEBUG_MISSES = (() => {
+  try {
+    return localStorage.getItem("grindfesta.i18nDebug") === "1";
+  } catch {
+    return false;
+  }
+})();
+
+const missedTranslations = new Set<string>();
+
+/** Strings shown untranslated during this session (debug hook used by the audit scan). */
+export function getMissingTranslations(): string[] {
+  return [...missedTranslations];
+}
+
+if (typeof window !== "undefined") {
+  (window as unknown as Record<string, unknown>).__i18nMissing = missedTranslations;
+}
+
 /** Translate a display string; unknown strings fall back to the source text. */
 export function t(text: string | null | undefined): string {
   if (text === null || text === undefined) return "";
   if (active !== "zh") return text;
   const hit = zh[text];
-  return hit === undefined ? text : hit;
+  if (hit !== undefined) return hit;
+  if (DEBUG_MISSES && /[A-Za-z]{2,}/.test(text)) missedTranslations.add(text);
+  return text;
 }
 
 /** Pick a literal per language, for strings assembled in code. */

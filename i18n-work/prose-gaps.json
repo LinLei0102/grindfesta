@@ -1,0 +1,66 @@
+[
+ {
+  "file": "src/gameData/actions/na641departmentStore.ts",
+  "text": ";\r\nimport { fmt, isChinese, pick, t } from "
+ },
+ {
+  "file": "src/gameData/actions/na641departmentStore.ts",
+  "text": "Requires {0} of Zenny"
+ },
+ {
+  "file": "src/gameData/actions/na641southernMainStreet.ts",
+  "text": "Structural Properties of Aurexite"
+ },
+ {
+  "file": "src/gameData/murmur.ts",
+  "text": ";\r\nimport {\r\n  LOCATIONS,\r\n  SUBLOCATIONS,\r\n  type KnownSubLocation,\r\n  type LocationKey,\r\n} from "
+ },
+ {
+  "file": "src/i18n/index.ts",
+  "text": ") return text;\n  const hit = zh[text];\n  if (hit !== undefined) return hit;\n  if (DEBUG_MISSES && /[A-Za-z]{2,}/.test(text)) missedTranslations.add(text);\n  return text;\n}\n\n/** Pick a literal per language, for strings assembled in code. */\nexport function pick(english: string, chinese: string): string {\n  return active === "
+ },
+ {
+  "file": "src/i18n/zh.ts",
+  "text": "Read \\\"Structural Properties of Aurexite\\\""
+ },
+ {
+  "file": "src/main.ts",
+  "text": ";\r\nimport App from "
+ },
+ {
+  "file": "src/state.ts",
+  "text": ";\r\nimport {\r\n  deepClone,\r\n  expToLevel,\r\n  getModifier,\r\n  processCleanGameState,\r\n  syncToDebug,\r\n} from "
+ },
+ {
+  "file": "src/state.ts",
+  "text": ";\r\nimport {\r\n  applyAnchorLeap,\r\n  getAnchorInventoryItems,\r\n  getRetraceLeapItemId,\r\n  isCurrentEraAnchor,\r\n  type AnchorInventoryItem,\r\n} from "
+ },
+ {
+  "file": "src/system/leap.ts",
+  "text": ";\r\n\r\nexport type AnchorInventoryItem = {\r\n  itemId: ItemKey;\r\n  item: Item;\r\n  amount: number;\r\n  anchor: NonNullable<Item["
+ },
+ {
+  "file": "src/system/milestoneHints.ts",
+  "text": ");\r\n\r\n  return {\r\n    id: milestone.id,\r\n    location: milestone.location,\r\n    text: `${leadingWords.join("
+ },
+ {
+  "file": "src/types.ts",
+  "text": ";\r\nimport {\r\n  LOCATIONS,\r\n  SUBLOCATIONS,\r\n  type KnownLocation,\r\n  type KnownSubLocation,\r\n} from "
+ },
+ {
+  "file": "src/utils.ts",
+  "text": ";\r\nimport type {\r\n  Action,\r\n  ActionText,\r\n  GameState,\r\n  Location,\r\n  LogEntry,\r\n  RunState,\r\n  Skill,\r\n  StateChecker,\r\n  SubLocation,\r\n} from "
+ },
+ {
+  "file": "src/utils.ts",
+  "text": "Requires {0} energy"
+ },
+ {
+  "file": "src/utils.ts",
+  "text": "Requires knowledge about {0}"
+ },
+ {
+  "file": "src/utils.ts",
+  "text": "Needs inventory space for {0}"
+ }
+]

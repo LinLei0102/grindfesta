@@ -1,0 +1,8 @@
+[
+ "flex items-center gap-2",
+ "glass_card px-3 py-2",
+ "grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-1",
+ "mt-1 flex items-baseline gap-2 pl-6",
+ "subtle_text text-xs",
+ "text-sm capitalize"
+]

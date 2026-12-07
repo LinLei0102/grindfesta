@@ -1,0 +1,11 @@
+[
+ "Add one repetition",
+ "Repeat to maximum",
+ "Requirements not met",
+ "action_estimate subtle_text",
+ "action_unavailable text-xs",
+ "glass_card interactive_glass retracing_action w-full px-3 py-2 text-left",
+ "glass_card retracing_action retracing_action_repeatable w-full px-3 py-2 text-left",
+ "glass_icon_button retracing_mode_button",
+ "muted_text truncate text-xs"
+]

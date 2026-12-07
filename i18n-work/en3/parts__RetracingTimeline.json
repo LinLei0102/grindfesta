@@ -1,0 +1,15 @@
+[
+ "No retrace steps yet",
+ "Remove action",
+ "Remove action bundle",
+ "Remove one action",
+ "Timeline",
+ "glass_card timeline_card mb-2 p-2 text-sm",
+ "glass_divider_right col-span-4 min-h-0 sm:col-span-3",
+ "glass_icon_button timeline_action_button",
+ "glass_icon_button timeline_action_button timeline_remove_one",
+ "glass_kicker px-3 pb-2",
+ "glass_scroll h-full overflow-y-auto",
+ "subtle_text px-1 py-2 text-xs",
+ "subtle_text text-xs"
+]

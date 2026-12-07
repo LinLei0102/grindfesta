@@ -1,0 +1,9 @@
+[
+ "Milestone hints",
+ "glass_scroll h-full min-h-0 overflow-y-auto pr-1",
+ "glass_surface flex h-full min-h-0 flex-col overflow-hidden p-2",
+ "grid gap-1",
+ "hint_card glass_card px-3 py-3",
+ "min-h-0 flex-1",
+ "text-sm leading-relaxed"
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "file": "actions.json",
+  "text": "saving!"
+ },
+ {
+  "file": "App.json",
+  "text": "Escape"
+ },
+ {
+  "file": "App.json",
+  "text": "iconGen"
+ },
+ {
+  "file": "App.json",
+  "text": "text/plain;charset=utf-8"
+ },
+ {
+  "file": "parts__GenericIcon.json",
+  "text": "@fortawesome/fontawesome-svg-core"
+ },
+ {
+  "file": "parts__GenericIcon.json",
+  "text": "@fortawesome/free-solid-svg-icons"
+ },
+ {
+  "file": "parts__LeapButton.json",
+  "text": "SourceGraphic"
+ },
+ {
+  "file": "parts__LeapButton.json",
+  "text": "calc(100% - 2px)"
+ },
+ {
+  "file": "parts__LeapButton.json",
+  "text": "sRGB"
+ },
+ {
+  "file": "parts__SettingsMenu.json",
+  "text": "ArrowDown"
+ },
+ {
+  "file": "parts__SettingsMenu.json",
+  "text": "ArrowUp"
+ },
+ {
+  "file": "parts__SettingsMenu.json",
+  "text": "Enter"
+ },
+ {
+  "file": "parts__SettingsMenu.json",
+  "text": "Escape"
+ },
+ {
+  "file": "parts__SettingsMenu.json",
+  "text": "iconGen"
+ },
+ {
+  "file": "parts__SkillBar.json",
+  "text": "(prefers-reduced-motion: reduce)"
+ },
+ {
+  "file": "routes__Actions.json",
+  "text": "queue_card glass_card mb-1 grid w-full grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-left text-xs"
+ },
+ {
+  "file": "routes__Retracing.json",
+  "text": "Enter"
+ },
+ {
+  "file": "routes__Retracing.json",
+  "text": "Escape"
+ },
+ {
+  "file": "routes__Retracing.json",
+  "text": "endRun"
+ },
+ {
+  "file": "state.json",
+  "text": "endRun"
+ },
+ {
+  "file": "system__achievements.json",
+  "text": "inLocation"
+ },
+ {
+  "file": "system__achievements.json",
+  "text": "preRun"
+ },
+ {
+  "file": "system__glassGlow.json",
+  "text": "(pointer: fine)"
+ },
+ {
+  "file": "system__glassGlow.json",
+  "text": "(prefers-reduced-transparency: reduce), (prefers-contrast: more)"
+ },
+ {
+  "file": "system__glassGlow.json",
+  "text": "childList"
+ },
+ {
+  "file": "system__glassGlow.json",
+  "text": "rgba(0, 0, 0, 0)"
+ },
+ {
+  "file": "system__glassGlow.json",
+  "text": "rgba(0, 0, 0, 0.62)"
+ },
+ {
+  "file": "system__glassGlow.json",
+  "text": "rgba(0, 0, 0, 1)"
+ },
+ {
+  "file": "types.json",
+  "text": "endRun"
+ },
+ {
+  "file": "types.json",
+  "text": "inLocation"
+ },
+ {
+  "file": "types.json",
+  "text": "moveSubLocation"
+ },
+ {
+  "file": "utils.json",
+  "text": "OK add"
+ },
+ {
+  "file": "utils.json",
+  "text": "inLocation"
+ },
+ {
+  "file": "utils.json",
+  "text": "moveSubLocation"
+ }
+]

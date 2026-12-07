@@ -23,6 +23,8 @@ for (const file of files.sort()) {
 
 const OVERRIDES = {
   "Copy save": "复制存档码",
+  "Purchase supercharged battery": "买一节充能电池",
+  "Purchase all-day battery": "买一节全天电池",
   "Look around": "四处看看",
   "Buy a battery": "买一节电池",
   "Return to Western Main Street": "返回西主街",

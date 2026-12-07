@@ -64,6 +64,23 @@
 
 复用上游 `encodeSave/decodeSave`，未新增存档格式；剪贴板路径保持原样。
 
+## 五之三、第二轮漏译复盘（举一反三）
+
+用户截图反馈两处漏译：百货商店动作说明「2 Zenny. Department store markup」与市政厅日志整句英文。根因有两条，都是系统性的：
+
+1. **抽取器误杀含 `let` 的句子**：旧规则用 `\b(function|const|let|return|import|export)\b` 排除代码，而 `let's`、`please let` 这类英文句子会被当成代码过滤掉。改用新抽取器（v3，无该词表过滤）后，一次性捞出 18 条此前从未进入词典的整句，全部补译。
+2. **运行时拼接串无法精确匹配**：`departmentStorePriceText()` 用模板串拼 `价格 + 加价后缀 + 效果`，顺序与中文语序不一致，光靠词条查表永远命中不了。改为双语分支构造（中文 `6 泽尼（百货店加价），恢复 2 点精力`），并把 `Requires N of Zenny` 这类函数式文案改成 `fmt/pick` 模板。
+
+复核手段（这次建成了可复用的流水线）：
+
+| 检查 | 方法 | 结果 |
+| --- | --- | --- |
+| 静态全覆盖 | `tools/extract3.mjs` + `tools/diff3.mjs`（含模板串、含 `;`、含 `let/const` 词） | 抽取 1520 条，未译仅剩 34 条，全部是代码 token（键名 / CSS / 图标 id / 媒体查询） |
+| 结构化抽查 | `tools/log-audit.mjs` 对 `addLog/title/flavourText` 字面量逐个比对 | 全部命中 |
+| 运行时漏译探针 | `t()` 命中失败时记录到 `window.__i18nMissing`（`localStorage.grindfesta.i18nDebug=1` 开启） | 探针自检通过（注入英文日志能被捕获） |
+| 全场景巡检 | `tools/miss-scan.mjs`：遍历 4 个纪元 × 全部 56 个地点/子地点 + 结算 + 回溯视图 | 0 条未译 |
+| 自动游玩巡检 | `tools/play-scan.mjs`：随机点击动作 29 个场景、累计数分钟 | 0 条未译 |
+
 ## 六、已知限制
 
 1. 语言切换整页重载，非热切换。

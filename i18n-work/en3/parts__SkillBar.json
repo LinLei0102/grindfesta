@@ -1,0 +1,18 @@
+[
+ "(prefers-reduced-motion: reduce)",
+ "Run",
+ "Time compression",
+ "col-span-1 text-center",
+ "col-span-4 text-left capitalize",
+ "col-span-8 grid grid-cols-8 p-2",
+ "exp to next",
+ "glass_card skill_card grid grid-cols-8 w-full relative",
+ "glass_content_clip_bottom glass_progress_stack col-span-8",
+ "glass_menu absolute left-0 top-full z-40 mt-1 w-full min-w-full text-left p-3 pointer-events-none",
+ "hover_veil fixed inset-0 z-10 pointer-events-none",
+ "modifier from current run",
+ "modifier from time compression",
+ "muted_text text-xs",
+ "relative w-full",
+ "skill_modifier col-span-3 text-right"
+]

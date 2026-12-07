@@ -1,0 +1,15 @@
+[
+ "Achievements",
+ "Earned",
+ "Locked",
+ "New",
+ "achievement_card glass_card min-w-0 px-3 py-3",
+ "achievement_status glass_kicker shrink-0",
+ "achievement_title min-w-0 font-semibold",
+ "flex items-baseline justify-between gap-2",
+ "glass_scroll h-full min-h-0 overflow-y-auto pr-1",
+ "glass_surface flex h-full min-h-0 flex-col overflow-hidden p-2",
+ "grid grid-cols-2 gap-1",
+ "min-h-0 flex-1",
+ "muted_text mt-2 text-xs"
+]

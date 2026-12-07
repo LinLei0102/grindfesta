@@ -1,4 +1,5 @@
 import { COMPLETION_EFFECTS, CONDITION_CHECKS, REVEAL } from "../../utils";
+import { fmt, isChinese, pick, t } from "../../i18n";
 import type { GameState } from "../../types";
 import { LOCATIONS, SUBLOCATIONS } from "../sublocations";
 import { KNOWLEDGE, TAGS } from "../tags";
@@ -83,9 +84,16 @@ function departmentStorePriceText(
   text: string,
 ) {
   return (state: GameState) => {
-    let price = getDepartmentStorePrice(state, normalPrice, pointCardPrice);
-    let priceKind = hasPointCard(state) ? "" : ". Department store markup";
-    return `${price} Zenny${priceKind}${text ? `. ${text}` : ""}`;
+    const price = getDepartmentStorePrice(state, normalPrice, pointCardPrice);
+    const hasMarkup = !hasPointCard(state);
+
+    if (isChinese()) {
+      const markup = hasMarkup ? "（百货店加价）" : "";
+      return `${price} 泽尼${markup}${text ? `，${t(text)}` : ""}`;
+    }
+
+    const markup = hasMarkup ? ". Department store markup" : "";
+    return `${price} Zenny${markup}${text ? `. ${text}` : ""}`;
   };
 }
 
@@ -121,11 +129,10 @@ function revealDepartmentStorePrice(
     ],
     revealConditionExplained: [
       (state: GameState) =>
-        `Requires ${getDepartmentStorePrice(
-          state,
-          normalPrice,
-          pointCardPrice,
-        )} of Zenny`,
+        fmt(
+          pick("Requires {0} of Zenny", "需要 {0} 泽尼"),
+          getDepartmentStorePrice(state, normalPrice, pointCardPrice),
+        ),
     ],
   };
 }
