@@ -215,6 +215,7 @@ export const zh: Record<string, string> = {
   "Buy solar-powered radio": "买太阳能收音机",
   "Buy travel boots": "买旅行靴",
   "Buy trendy wallet": "买潮款钱包",
+  "By popular demand, Relics of Bygone Era showcase will return to the museum soon!": "应观众的强烈要求，「往昔遗物」特展很快会回到博物馆！",
   "Canyon Caves inscription: Defense District Warehouse": "峡谷洞穴铭文：防务区仓库",
   "Care for history? Visit the NAWS History Museum!": "喜欢历史？那就来新阿卡迪亚历史博物馆！",
   "Career criminal": "职业罪犯",
@@ -1270,4 +1271,4 @@ export const zh: Record<string, string> = {
   "Zenny": "泽尼",
 };
 
-export const zhSize = 1267;
+export const zhSize = 1268;

@@ -61,33 +61,34 @@ export function createMilestoneHint(
   };
 }
 
-const CHINESE_LEADING_CHARS = 10;
-const CHINESE_FRAGMENT_CHARS = 2;
+const CHINESE_LEADING_CHARS = 12;
+const CHINESE_FRAGMENT_CHARS = 4;
 const CHINESE_FRAGMENT_COUNT = 3;
+const CHINESE_CLAUSE_SPLIT = /[，。；：！？“”‘’…—·、（）《》「」]/;
 
+/** Chinese has no word gaps, so teasers are cut on clause boundaries instead of
+ * sliding a fixed-width window through the sentence. */
 function createChineseHint(
   milestone: Milestone,
   random: () => number,
 ): MilestoneHint {
-  const text = t(milestone.text).replace(/[\s，。、；：！？“”‘’…—·]/g, "");
-  const leading = text.slice(0, CHINESE_LEADING_CHARS);
-  const pool: string[] = [];
-  for (
-    let index = CHINESE_LEADING_CHARS;
-    index + CHINESE_FRAGMENT_CHARS <= text.length;
-    index++
-  ) {
-    pool.push(text.slice(index, index + CHINESE_FRAGMENT_CHARS));
-  }
-  const fragments = shuffled(pool, random)
+  const text = t(milestone.text).replace(/\s+/g, "");
+  const clauses = text.split(CHINESE_CLAUSE_SPLIT).filter(Boolean);
+  const first = clauses[0] ?? text;
+  const leading =
+    first.length > CHINESE_LEADING_CHARS
+      ? `${first.slice(0, CHINESE_LEADING_CHARS)}…`
+      : `${first}…`;
+
+  const fragments = shuffled(clauses.slice(1), random)
     .slice(0, CHINESE_FRAGMENT_COUNT)
-    .map((fragment) => `…${fragment}…`)
+    .map((clause) => `…${clause.slice(0, CHINESE_FRAGMENT_CHARS)}…`)
     .join(" ");
 
   return {
     id: milestone.id,
     location: milestone.location,
-    text: `${leading}…${fragments ? ` ${fragments}` : ""}`,
+    text: fragments ? `${leading} ${fragments}` : leading,
   };
 }
 

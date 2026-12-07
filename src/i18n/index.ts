@@ -64,6 +64,15 @@ export function t(text: string | null | undefined): string {
   if (active !== "zh") return text;
   const hit = zh[text];
   if (hit !== undefined) return hit;
+
+  // Source strings sometimes carry stray whitespace ("...collection. ", "ranks  in"),
+  // so try a whitespace-normalised key before giving up.
+  const normalised = text.trim().replace(/\s+/g, " ");
+  if (normalised !== text) {
+    const normalisedHit = zh[normalised];
+    if (normalisedHit !== undefined) return normalisedHit;
+  }
+
   if (DEBUG_MISSES && /[A-Za-z]{2,}/.test(text)) missedTranslations.add(text);
   return text;
 }

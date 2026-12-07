@@ -78,6 +78,14 @@ results.push(await visit("endrun", (save) => {
 results.push(await visit("retracing", (save) => {
   save.run.mainViewRoute = "retracing";
 }));
+results.push(
+  await visit("endrun-route-with-hints", (save) => {
+    save.run.mainViewRoute = "endRun";
+    save.global.reached_milestones = save.global.reached_milestones.slice(0, 3);
+    save.run.milestoneEntries = save.run.milestoneEntries.slice(0, 3);
+    save.global.loop = 6;
+  }),
+);
 
 const misses = new Set();
 for (const r of results) for (const m of r.misses) misses.add(m);
