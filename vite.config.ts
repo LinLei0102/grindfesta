@@ -15,6 +15,12 @@ export default defineConfig({
     }),
   ],
   base: "/grindfesta/",
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 400,
+    },
+  },
   define: {
     __BUILD_TIME__: JSON.stringify(
       new Date(Date.now() + 9 * 60 * 60 * 1000)

@@ -175,7 +175,7 @@ export const REVEAL = {
       ],
       revealConditionExplained: [
         fmt(
-          pick("Needs inventory space for {0}", "{0} 已经装满了"),
+          pick("Needs inventory space for {0}", "需要给{0}留出背包空间"),
           tr(items[id].name as string),
         ),
       ],

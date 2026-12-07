@@ -248,10 +248,14 @@
       </div>
     </div>
     {#if !isRevealed}
-      {#each action.revealConditionExplained ?? [] as condition}
-        <div class="muted_text text-xs col-span-12 pl-2">
-          {resolveActionText(condition, $gameState)}
-        </div>
+      {#each action.revealConditionExplained ?? [] as condition, index}
+        {#if
+          !(action.revealCondition?.[index]?.($gameState) ?? true)
+        }
+          <div class="muted_text text-xs col-span-12 pl-2">
+            {resolveActionText(condition, $gameState)}
+          </div>
+        {/if}
       {/each}
     {:else if displayFlavourText}
       <div class="muted_text text-xs col-span-12 -mt-1 pl-2">
